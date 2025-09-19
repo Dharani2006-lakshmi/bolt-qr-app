@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Railway Bolt Information</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #003366;
+      color: white;
+      padding: 15px;
+      font-size: 22px;
+    }
+    .container {
+      margin-top: 60px;
+    }
+    .card {
+      display: inline-block;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      width: 350px;
+    }
+    .card h2 {
+      margin-top: 0;
+      color: #003366;
+    }
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Railway Bolt Information</header>
+
+  <div class="container">
+    <div class="card" id="boltCard">
+      <h2 id="boltTitle">Loading...</h2>
+      <p id="boltInfo"></p>
+    </div>
+  </div>
+
+  <script>
+    // Bolt Database
+    const bolts = {
+      "B001": {
+        name: "Bolt B001",
+        info: "High tensile track fitting bolt used in junction section. Manufactured: 2022, Last inspected: Jan 2025."
+      },
+      "B002": {
+        name: "Bolt B002",
+        info: "Standard rail fastening bolt for curved tracks. Manufactured: 2023, Last inspected: Feb 2025."
+      },
+      "B003": {
+        name: "Bolt B003",
+        info: "Heavy-duty bolt for bridge track fittings. Manufactured: 2021, Last inspected: Dec 2024."
+      }
+    };
+
+    // Get Bolt ID from URL
+    const params = new URLSearchParams(window.location.search);
+    const boltId = params.get("id");
+
+    const title = document.getElementById("boltTitle");
+    const info = document.getElementById("boltInfo");
+
+    if (boltId && bolts[boltId]) {
+      title.textContent = bolts[boltId].name;
+      info.textContent = bolts[boltId].info;
+    } else if (boltId) {
+      title.textContent = "Unknown Bolt";
+      info.innerHTML = "<span class='error'>Invalid Bolt ID. Please scan a valid QR code.</span>";
+    } else {
+      title.textContent = "Select a Bolt";
+      info.textContent = "Scan a QR code to see bolt details.";
+    }
+  </script>
+
+</body>
+</html>
